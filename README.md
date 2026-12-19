@@ -1,33 +1,28 @@
 # mLab — Modern Technology Platform
 
-A responsive multi-page redesign for Mobile Applications Laboratory NPC (mLab), built with HTML, CSS, JavaScript modules and Vite.
+A responsive multi-page website for Mobile Applications Laboratory NPC (mLab), built with plain HTML, CSS and native JavaScript modules. No package manager, framework or build step is required.
 
 ## Run locally
 
-```bash
-npm install
-npm run dev
-```
-
-Create a production build:
+Open `index.html` through a local static HTTP server. For example, with Python installed:
 
 ```bash
-npm run build
-npm run preview
+python -m http.server 8000
 ```
 
-Vite writes the deployable site to `dist/`.
+Then visit `http://localhost:8000`. Native JavaScript modules should be tested over HTTP rather than opening the file directly.
 
 ## Cloudflare Pages
 
-- Connect this GitHub repository.
-- Framework preset: **Vite** (or **None**).
-- Build command: `npm run build`.
-- Build output directory: `dist`.
-- Production branch: `main`.
-- No backend, database or environment variables are required for the current front-end build.
+Use the default static-site deployment settings:
 
-The `public/_redirects` file provides the SPA fallback so nested routes and article URLs resolve on Cloudflare Pages.
+- Production branch: `main`
+- Framework preset: **None**
+- Build command: leave blank
+- Build output directory: leave blank (repository root)
+- Root directory: leave blank
+
+Cloudflare Pages serves `index.html` and the files in this repository directly. The root `_redirects` file provides the SPA fallback so nested routes and article URLs resolve.
 
 ## Routes
 
@@ -45,13 +40,15 @@ The `public/_redirects` file provides the SPA fallback so nested routes and arti
 
 ## Project structure
 
+- `index.html` — static entry point
 - `src/main.js` — application entry, client-side navigation and interactions
 - `src/components.js` — shared navigation, logo, cards, page headings and footer
 - `src/pages.js` — route-level page rendering
 - `src/data.js` — editable team, article, impact, project and location content
 - `src/styles.css` — central design tokens, desktop layout and responsive styling
-- `public/assets/brand/` — approved mLab brand assets
-- `public/assets/icons/`, `illustrations/`, `backgrounds/` — supporting assets
+- `assets/brand/` — approved mLab brand assets
+- `assets/icons/`, `illustrations/`, `backgrounds/` — supporting assets
+- `_redirects`, `_headers` — Cloudflare Pages routing and response headers
 
 ## Brand assets required
 
