@@ -17,7 +17,7 @@ function bind(){
  const toggle=app.querySelector(".menu-toggle"),menu=app.querySelector(".mobile-menu");
  toggle?.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");menu.classList.toggle("open",open);menu.setAttribute("aria-hidden",String(!open));});
  app.querySelectorAll("[data-nav-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const group=btn.closest(".nav-group");const panel=group?.querySelector(".nav-children");const open=btn.getAttribute("aria-expanded")!=="true";btn.setAttribute("aria-expanded",String(open));panel?.classList.toggle("expanded",open);}));
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu?.classList.contains("open")){menu.classList.remove("open");menu.setAttribute("aria-hidden","true");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");}});
+
  app.querySelectorAll(".mobile-menu a[data-link]").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");menu.setAttribute("aria-hidden","true");}));
  const search=app.querySelector("#news-search");let filter="All";
  function updateNews(){const q=(search?.value||"").toLowerCase();const list=(window.__mlabArticles||[]).slice(1);const shown=list.filter(a=>(filter==="All"||a.category===filter)&&[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(q));const target=app.querySelector("#news-results");if(target)target.innerHTML=shown.length?`<div class="news-grid">${shown.map(a=>`<article class="news-card"><div class="news-meta"><span>${a.category}</span><time>${a.date}</time></div><h3><a href="/news/${a.slug}/" data-link>${a.title}</a></h3><p>${a.excerpt}</p><a class="text-link" href="/news/${a.slug}/" data-link>Read article <span>↗</span></a></article>`).join("")}</div>`:'<div class="empty-state">No stories match your search.</div>';bindLinksOnly(); }
@@ -27,5 +27,6 @@ function bind(){
 }
 function bindLinksOnly(){app.querySelectorAll("a[data-link]").forEach(a=>{if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",e=>{e.preventDefault();navigate(a.getAttribute("href"));});});}
 import {articles} from "./data.js";window.__mlabArticles=articles;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const menu=app.querySelector(".mobile-menu"),toggle=app.querySelector(".menu-toggle");if(menu?.classList.contains("open")){menu.classList.remove("open");menu.setAttribute("aria-hidden","true");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");}}});
 window.addEventListener("popstate",render);
 render();
