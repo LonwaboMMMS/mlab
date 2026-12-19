@@ -124,3 +124,24 @@ blockquote{background:rgba(151,191,63,.12);border-left-color:var(--brand-green);
   .mobile-menu{top:74px;left:9px;right:9px;border-radius:20px}
   .bottom-nav{left:7px;right:7px;bottom:7px}
 }
+
+/* Desktop sidebar: independently scrollable navigation */
+@media(min-width:1024px){
+  .sidebar{overflow:hidden}
+  .sidebar-brand,.sidebar>.side-label,.sidebar-bottom{flex-shrink:0}
+  .side-nav{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(151,191,63,.55) transparent;
+    padding-right:4px;
+  }
+  .side-nav::-webkit-scrollbar{width:5px}
+  .side-nav::-webkit-scrollbar-track{background:transparent}
+  .side-nav::-webkit-scrollbar-thumb{background:rgba(151,191,63,.45);border-radius:10px}
+  .side-nav::-webkit-scrollbar-thumb:hover{background:var(--brand-green)}
+  .sidebar-bottom{margin-top:12px}
+}
