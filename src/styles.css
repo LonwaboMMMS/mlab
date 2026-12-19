@@ -159,3 +159,12 @@ blockquote{background:rgba(151,191,63,.12);border-left-color:var(--brand-green);
 .footer-socials a:hover{background:var(--brand-teal);color:var(--brand-paper);border-color:var(--brand-teal);transform:translateY(-2px)}
 .footer-socials svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:700px){.footer-socials{grid-column:auto;justify-self:start}}
+
+
+/* Footer background colour */
+.footer{background:#073f4e}
+.footer .brand,.footer .brand-word,.footer .brand-sub{color:#f2f2f2}
+.footer-about p,.footer-links a,.copyright{color:rgba(242,242,242,.76)}
+.footer-links a:hover{color:#98d90b}
+.footer-socials a{background:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);color:#f2f2f2}
+.footer-socials a:hover{background:#98d90b;border-color:#98d90b;color:#073f4e}
