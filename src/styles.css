@@ -168,3 +168,12 @@ blockquote{background:rgba(151,191,63,.12);border-left-color:var(--brand-green);
 .footer-links a:hover{color:#98d90b}
 .footer-socials a{background:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);color:#f2f2f2}
 .footer-socials a:hover{background:#98d90b;border-color:#98d90b;color:#073f4e}
+
+
+/* Deep-teal navigation surfaces */
+:root{--nav-surface:#063642}
+.sidebar{background:var(--nav-surface)}
+@media(max-width:1023px){
+  .mobile-header{background:var(--nav-surface)}
+  .mobile-menu{background:rgba(6,54,66,.94);border-color:rgba(242,242,242,.2)}
+}
