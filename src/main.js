@@ -1,6 +1,5 @@
 import {sidebar,mobileHeader,mobileMenu,footer,desktopTopbar} from "./components.js";
 import {renderPage} from "./pages.js";
-import "./styles.css";
 
 const app=document.querySelector("#app");
 const normalise=(p)=>{if(!p||p==="/")return "/";return p.endsWith("/")?p:p+"/";};
@@ -17,10 +16,9 @@ function bind(){
  const toggle=app.querySelector(".menu-toggle"),menu=app.querySelector(".mobile-menu");
  toggle?.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");menu.classList.toggle("open",open);menu.setAttribute("aria-hidden",String(!open));});
  app.querySelectorAll("[data-nav-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const group=btn.closest(".nav-group");const panel=group?.querySelector(".nav-children");const open=btn.getAttribute("aria-expanded")!=="true";btn.setAttribute("aria-expanded",String(open));panel?.classList.toggle("expanded",open);}));
-
  app.querySelectorAll(".mobile-menu a[data-link]").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");menu.setAttribute("aria-hidden","true");}));
  const search=app.querySelector("#news-search");let filter="All";
- function updateNews(){const q=(search?.value||"").toLowerCase();const list=(window.__mlabArticles||[]).slice(1);const shown=list.filter(a=>(filter==="All"||a.category===filter)&&[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(q));const target=app.querySelector("#news-results");if(target)target.innerHTML=shown.length?`<div class="news-grid">${shown.map(a=>`<article class="news-card"><div class="news-meta"><span>${a.category}</span><time>${a.date}</time></div><h3><a href="/news/${a.slug}/" data-link>${a.title}</a></h3><p>${a.excerpt}</p><a class="text-link" href="/news/${a.slug}/" data-link>Read article <span>↗</span></a></article>`).join("")}</div>`:'<div class="empty-state">No stories match your search.</div>';bindLinksOnly(); }
+ function updateNews(){const q=(search?.value||"").toLowerCase();const list=(window.__mlabArticles||[]).slice(1);const shown=list.filter(a=>(filter==="All"||a.category===filter)&&[a.title,a.excerpt,a.category].join(" ").toLowerCase().includes(q));const target=app.querySelector("#news-results");if(target)target.innerHTML=shown.length?`<div class="news-grid">${shown.map(a=>`<article class="news-card"><div class="news-meta"><span>${a.category}</span><time>${a.date}</time></div><h3><a href="/news/${a.slug}/" data-link>${a.title}</a></h3><p>${a.excerpt}</p><a class="text-link" href="/news/${a.slug}/" data-link>Read article <span>↗</span></a></article>`).join("")}</div>`:'<div class="empty-state">No stories match your search.</div>';bindLinksOnly();}
  search?.addEventListener("input",updateNews);
  app.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;app.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));updateNews();}));
  const form=app.querySelector("#contact-form");form?.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;form.querySelector(".form-status").textContent="Your enquiry details are valid, but online message delivery is not connected yet. Please call +27 012 844 0240 to contact mLab.";});
