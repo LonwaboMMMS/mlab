@@ -4,7 +4,7 @@ const list=(items)=>`<ul class="check-list">${items.map(x=>`<li><span>✓</span>
 const panel=(title,body)=>`<section class="content-panel"><h2>${title}</h2>${body}</section>`;
 const cards=(items)=>`<div class="service-grid">${items.map(serviceCard).join("")}</div>`;
 const statsSection=()=>`<section class="stats-section"><div class="section-top"><div><span class="eyebrow">MEASURING OUR PROGRESS</span><h2>Impact that moves<br>the ecosystem forward.</h2></div><p>Our work connects skills, innovation and enterprise to measurable social and economic outcomes.</p></div><div class="stats-grid">${stats.map(statCard).join("")}</div></section>`;
-const teamSection=()=>`<div class="team-grid">${team.map((p,i)=>`<details class="team-card"><summary><span class="avatar">${p[0].split(" ").map(n=>n[0]).slice(0,2).join("")}</span><span class="team-person"><b>${p[0]}</b><small>${p[1]}</small></span><span class="expand">+</span></summary><p>${p[2]}</p></details>`).join("")}</div>`;
+const teamSection=()=>`<div class="team-grid">${team.map(p=>`<details class="team-card"><summary><span class="avatar">${p.name.split(" ").map(n=>n[0]).slice(0,2).join("")}</span><span class="team-person"><b>${p.name}</b><small>${p.role}</small></span><span class="expand">+</span></summary><p>${p.bio}</p></details>`).join("")}</div>`;
 const articleList=(items)=>`<div class="news-grid">${items.map(newsCard).join("")}</div>`;
 
 export function renderPage(path){
