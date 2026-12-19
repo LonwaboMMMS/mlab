@@ -185,3 +185,44 @@ blockquote{background:rgba(151,191,63,.12);border-left-color:var(--brand-green);
 .activity-partner-image{width:100%;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .activity-partner-image img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
 @media(max-width:700px){.partner-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-logo{min-height:100px;padding:14px}.partner-logo img{height:68px}.activity-partner-image{padding:10px}}
+
+
+/* Consistent, responsive founding partner logo grid */
+.partner-logos{
+  display:grid;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  overflow-x:clip;
+}
+.partner-logo{
+  width:100%;
+  min-width:0;
+  min-height:120px;
+  height:120px;
+  padding:16px;
+  overflow:hidden;
+}
+.partner-logo img{
+  width:100%;
+  max-width:100%;
+  height:100%;
+  max-height:82px;
+  object-fit:contain;
+}
+@media(max-width:700px){
+  .partner-logos{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .partner-logo{
+    height:104px;
+    min-height:104px;
+    padding:12px;
+  }
+  .partner-logo img{
+    max-height:76px;
+  }
+}
