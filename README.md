@@ -4,7 +4,7 @@ A responsive multi-page website for Mobile Applications Laboratory NPC (mLab), b
 
 ## Run locally
 
-Open `index.html` through a local static HTTP server. For example, with Python installed:
+Serve the repository root through a local static HTTP server. For example, with Python installed:
 
 ```bash
 python -m http.server 8000
@@ -14,12 +14,12 @@ Then visit `http://localhost:8000`. Native JavaScript modules should be tested o
 
 ## Cloudflare Pages
 
-Use the default static-site deployment settings:
+Use these Git integration settings:
 
 - Production branch: `main`
 - Framework preset: **None**
 - Build command: leave blank
-- Build output directory: leave blank (repository root)
+- Build output directory: `.` (repository root, where `index.html` lives)
 - Root directory: leave blank
 
 Cloudflare Pages serves `index.html` and the files in this repository directly. The root `_redirects` file provides the SPA fallback so nested routes and article URLs resolve.
