@@ -13,7 +13,7 @@ function render(){
 }
 function navigate(url){history.pushState({}, "", url);render();}
 function bind(){
- app.querySelectorAll("a[data-link]").forEach(a=>a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(a.getAttribute("href"));}));
+ app.querySelectorAll("a[data-link]").forEach(a=>{if(a.dataset.bound)return;a.dataset.bound="1";a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(a.getAttribute("href"));});});
  const toggle=app.querySelector(".menu-toggle"),menu=app.querySelector(".mobile-menu");
  toggle?.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));menu.classList.toggle("open",open);menu.setAttribute("aria-hidden",String(!open));});
  app.querySelectorAll(".mobile-menu a[data-link]").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");menu.setAttribute("aria-hidden","true");}));
