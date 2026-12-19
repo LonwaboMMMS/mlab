@@ -1,6 +1,6 @@
 import {navItems} from "./data.js";
 
-export function logo(){return `<a class="brand" href="/" data-link aria-label="mLab home"><img src="/assets/brand/mlab-logo.svg" alt="mLab" onerror="this.remove();this.parentElement.classList.add('brand-fallback')"><span class="brand-word">mLab</span><span class="brand-sub">TECHNOLOGY PLATFORM</span></a>`;}
+export function logo(){return `<a class="brand" href="/" data-link aria-label="mLab home"><img src="/assets/brand/mLab-logo.png" alt="mLab" onerror="this.remove();this.parentElement.classList.add('brand-fallback')"><span class="brand-word">mLab</span><span class="brand-sub">TECHNOLOGY PLATFORM</span></a>`;}
 
 export function sidebar(path){return `<aside class="sidebar"><div class="sidebar-brand">${logo()}</div><div class="side-label">PLATFORM</div><nav class="side-nav">${navItems.map(item=>`<div class="nav-group"><div class="nav-line"><a class="nav-link ${path===item.path||item.children?.some(x=>path===x.path)?'active':''}" href="${item.path}" data-link><span class="nav-icon">${item.icon}</span><span>${item.label}</span></a></div>${item.children?`<div class="nav-children expanded">${item.children.map(x=>`<a class="child-link ${path===x.path?'active':''}" href="${x.path}" data-link>${x.label}</a>`).join("")}</div>`:""}</div>`).join("")}</nav><div class="sidebar-bottom"><a class="side-link" href="https://codetribelanding.netlify.app/" target="_blank" rel="noreferrer"><span>↗</span> CodeTribe <span class="external">↗</span></a><a class="side-contact" href="/contact/" data-link><span>Let’s build what’s next.</span><b>Contact mLab <span>↗</span></b></a><div class="side-foot">Mobile Applications Laboratory NPC<br>© ${new Date().getFullYear()} mLab</div></div></aside>`;}
 
@@ -18,6 +18,5 @@ export function footer(){return `<footer class="footer"><div class="footer-about
 
 export function desktopTopbar(path){
  const parts=path.split("/").filter(Boolean);
- const crumbs=[{label:"Platform",path:"/"},...parts.map((part,i)=>({label:part.replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase()),path:"/"+parts.slice(0,i+1).join("/")+"/"}))];
- return `<div class="desktop-topbar"><div class="breadcrumbs">${crumbs.map((x,i)=>i===crumbs.length-1?`<span>${x.label}</span>`:`<a href="${x.path}" data-link>${x.label}</a>`).join('<i>/</i>')}</div><a class="topbar-contact" href="/contact/" data-link>Contact mLab <span>↗</span></a></div>`;
-}
+ const crumbs=[{label:"Platform",path:"/"},...parts.map((part,i)=>({label:part.replaceAll("-"," ").replace(/\\b\\w/g,c=>c.toUpperCase()),path:"/"+parts.slice(0,i+1).join("/")+"/"}))];
+ return `<div class="desktop-topbar"><div class="breadcrumbs">${crumbs.map((x,i)=>i===crumbs.length-1?`<span>${x.label}</span>`:`<a href="${x.path}" data-link>${x.label}</a>`).join('<i>/</i>')}</div><a class="topbar-contact" href="/contact/" data-link>Contact mLab <span>↗</span></a></div>`;}
