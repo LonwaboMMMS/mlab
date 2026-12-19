@@ -15,3 +15,9 @@ export function serviceCard(p){return `<a class="service-card" href="${p.path}" 
 export function newsCard(a){return `<article class="news-card"><div class="news-meta"><span>${a.category}</span><time>${a.date}</time></div><h3><a href="/news/${a.slug}/" data-link>${a.title}</a></h3><p>${a.excerpt}</p><a class="text-link" href="/news/${a.slug}/" data-link>Read article <span>↗</span></a></article>`;}
 export function cta(){return `<section class="cta-panel"><div><span class="eyebrow light">LET’S CREATE IMPACT</span><h2>Technology moves forward when we move together.</h2><p>Whether you’re an organisation, entrepreneur or young innovator, there’s a place to start with mLab.</p></div><a class="button button-light" href="/contact/" data-link>Start a conversation <span>↗</span></a></section>`;}
 export function footer(){return `<footer class="footer"><div>${logo()}<p>Creating technology for the people.</p></div><div class="footer-links"><a href="/who-we-are/" data-link>Who we are</a><a href="/what-we-do/" data-link>What we do</a><a href="/partners/" data-link>Partners</a><a href="/news/" data-link>News</a><a href="/contact/" data-link>Contact</a></div><span class="copyright">© ${new Date().getFullYear()} Mobile Applications Laboratory NPC</span></footer>`;}
+
+export function desktopTopbar(path){
+ const parts=path.split("/").filter(Boolean);
+ const crumbs=[{label:"Platform",path:"/"},...parts.map((part,i)=>({label:part.replaceAll("-"," ").replace(/\\b\\w/g,c=>c.toUpperCase()),path:"/"+parts.slice(0,i+1).join("/")+"/"}))];
+ return `<div class="desktop-topbar"><div class="breadcrumbs">${crumbs.map((x,i)=>i===crumbs.length-1?`<span>${x.label}</span>`:`<a href="${x.path}" data-link>${x.label}</a>`).join('<i>/</i>')}</div><a class="topbar-contact" href="/contact/" data-link>Contact mLab <span>↗</span></a></div>`;
+}
