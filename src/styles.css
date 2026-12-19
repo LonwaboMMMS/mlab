@@ -151,3 +151,11 @@ blockquote{background:rgba(151,191,63,.12);border-left-color:var(--brand-green);
 .footer-about{max-width:560px;min-width:0}
 .footer-about p{max-width:540px;line-height:1.7;margin-top:12px}
 @media(max-width:700px){.footer{grid-template-columns:1fr;gap:18px}.footer-about{max-width:100%}.footer-about p{max-width:100%;font-size:11px}.footer-links{gap:14px}.copyright{grid-column:auto}}
+
+
+/* Footer social media icons */
+.footer-socials{grid-column:2;display:flex;align-items:center;justify-self:end;gap:10px}
+.footer-socials a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--brand-teal);background:rgba(242,242,242,.65);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.footer-socials a:hover{background:var(--brand-teal);color:var(--brand-paper);border-color:var(--brand-teal);transform:translateY(-2px)}
+.footer-socials svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:700px){.footer-socials{grid-column:auto;justify-self:start}}
