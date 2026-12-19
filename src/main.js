@@ -1,4 +1,4 @@
-import {sidebar,mobileHeader,mobileMenu,footer} from "./components.js";
+import {sidebar,mobileHeader,mobileMenu,footer,desktopTopbar} from "./components.js";
 import {renderPage} from "./pages.js";
 import "./styles.css";
 
@@ -7,7 +7,7 @@ const normalise=(p)=>{if(!p||p==="/")return "/";return p.endsWith("/")?p:p+"/";}
 function render(){
  const path=normalise(location.pathname);
  document.title=(path==="/"?"Home":path.startsWith("/news/")&&path!=="/news/"?"Article":path.split("/").filter(Boolean).at(-1).replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase()))+" | mLab";
- app.innerHTML=`${sidebar(path)}<div class="app-shell">${mobileHeader()}${mobileMenu(path)}<main class="main-content" id="main-content"><div class="content-wrap">${renderPage(path)}</div>${footer()}</main></div>`;
+ app.innerHTML=`${sidebar(path)}<div class="app-shell">${desktopTopbar(path)}${mobileHeader()}${mobileMenu(path)}<main class="main-content" id="main-content"><div class="content-wrap">${renderPage(path)}</div>${footer()}</main></div>`;
  bind();
  window.scrollTo({top:0,behavior:"instant"});
 }
