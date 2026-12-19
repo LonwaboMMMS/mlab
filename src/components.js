@@ -18,6 +18,6 @@ export function footer(){return `<footer class="footer"><div>${logo()}<p>Creatin
 
 export function desktopTopbar(path){
  const parts=path.split("/").filter(Boolean);
- const crumbs=[{label:"Platform",path:"/"},...parts.map((part,i)=>({label:part.replaceAll("-"," ").replace(/\\b\\w/g,c=>c.toUpperCase()),path:"/"+parts.slice(0,i+1).join("/")+"/"}))];
+ const crumbs=[{label:"Platform",path:"/"},...parts.map((part,i)=>({label:part.replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase()),path:"/"+parts.slice(0,i+1).join("/")+"/"}))];
  return `<div class="desktop-topbar"><div class="breadcrumbs">${crumbs.map((x,i)=>i===crumbs.length-1?`<span>${x.label}</span>`:`<a href="${x.path}" data-link>${x.label}</a>`).join('<i>/</i>')}</div><a class="topbar-contact" href="/contact/" data-link>Contact mLab <span>↗</span></a></div>`;
 }
